@@ -55,4 +55,4 @@ docker run --rm -v "$PWD:/src" -v klldap-reg:/usr/local/cargo/registry -v klldap
 
 - Unlike my other repos, the version is in source. Bump it in `server`, `app`, `crates/auth` and `crates/validation`, and update `Cargo.lock`.
 - The CHANGELOG heading format is `## [X.Y.Z] YYYY-MM-DD`.
-- A `v*` tag builds the images and creates a **draft** GitHub release, which has to be published by hand.
+- A `v*` tag builds the images and publishes the GitHub release, with this version's CHANGELOG section as the notes. The release job fails if that section is missing. Upstream creates a draft instead.

@@ -681,6 +681,20 @@ jobs:
      permissions:
        contents: write
      steps:
+      - name: Checkout CHANGELOG.md
+        uses: actions/checkout@v6.0.2
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
+      - name: Release notes from CHANGELOG.md
+        run: |
+             VERSION_NO_V="${GITHUB_REF#refs/tags/v}"
+             awk -v v="$VERSION_NO_V" '
+               $0 ~ "^## \\[" v "\\]" { found = 1; next }
+               found && /^## /          { exit }
+               found                    { print }
+             ' CHANGELOG.md > release-notes.md
+             [ -s release-notes.md ] || { echo "No CHANGELOG section for $VERSION_NO_V" >&2; exit 1; }
       - name: Download all artifacts
         uses: actions/download-artifact@v8
         with:
@@ -742,7 +756,8 @@ jobs:
           allowUpdates: true
           artifacts:  aarch64-lldap.tar.gz,
                       amd64-lldap.tar.gz
-          draft: true
+          bodyFile: release-notes.md
+          draft: false
           omitBodyDuringUpdate: true
           omitDraftDuringUpdate: true
           omitNameDuringUpdate: true
