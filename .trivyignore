@@ -2,3 +2,13 @@
 # opaque-ke 0.7 requires dalek 3. Moving to dalek 4 means opaque-ke 4, a different
 # protocol version, so every stored password would stop working.
 CVE-2024-58262
+
+# cookie 0.16.2, nonce reuse in private (encrypted) cookies after fork() (MEDIUM, fixed in 0.18.3).
+# actix-web 4 pulls in cookie 0.16. lldap never enables the `private` or `secure` feature,
+# so the private cookie code is not compiled in, and lldap does not fork.
+CVE-2026-140014
+
+# rsa 0.9.10, Marvin timing attack on private-key operations (MEDIUM, fixed in 0.10.0).
+# Only sqlx-mysql 0.8 uses rsa, to encrypt the password with the MySQL server's public key.
+# No private-key operation runs. The fix needs sqlx 0.9, which sea-orm 1 does not support.
+CVE-2023-49092
