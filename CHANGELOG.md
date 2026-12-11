@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.10] 2026-12-11
+
+### Security
+
+ - Images are rebuilt on current Debian packages. This fixes CVE-2026-100290, CVE-2026-115819, CVE-2026-121757, CVE-2026-121758, CVE-2026-124024, CVE-2026-126765, CVE-2026-136270 and CVE-2026-84243 in glibc, and CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-120666, CVE-2026-121482, CVE-2026-124709, CVE-2026-35190, CVE-2026-84785, CVE-2026-84786, CVE-2026-88822, CVE-2026-88823, CVE-2026-95691 and CVE-2026-95692 in OpenSSL
+ - CVE-2026-140014 in cookie and CVE-2023-49092 in rsa are accepted, because lldap does not use the affected code. The reasons are in `.trivyignore`
+
 ## [0.6.9] 2026-11-26
 
 ### Security
